@@ -116,7 +116,7 @@ CREATE INDEX IF NOT EXISTS ix_t_vehicle ON traffic_tickets(vehicle_id);CREATE IN
 # ---------------- business logic (no GUI; testable) ----------------
 class Core:
     def __init__(s, path=DBFILE):
-        s.db = sqlite3.connect(path); s.db.row_factory = sqlite3.Row
+        s.db = sqlite3.connect(path, check_same_thread=False)
         s.db.execute("PRAGMA foreign_keys=ON"); s.db.executescript(SCHEMA)
         s.recent = Stack(); s.user = None
         if not s.q1("SELECT 1 FROM officers"): s.seed()
