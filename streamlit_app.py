@@ -540,8 +540,10 @@ html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"],
     box-sizing: border-box !important;
 }
 .st-key-login-card [data-testid="stExpander"] summary {
-    display: flex !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
     align-items: center !important;
+    column-gap: 10px !important;
     box-sizing: border-box !important;
     width: 100% !important;
     min-height: 42px !important;
@@ -554,9 +556,9 @@ html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"],
     font-family: "Segoe UI", sans-serif !important;
     font-size: 14px !important;
 }
-.st-key-login-card [data-testid="stExpander"] summary p,
-.st-key-login-card [data-testid="stExpander"] summary span {
-    display: inline !important;
+.st-key-login-card [data-testid="stExpander"] summary p {
+    display: block !important;
+    min-width: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     color: #FFFFFF !important;
@@ -564,7 +566,20 @@ html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"],
     font-size: 14px !important;
     line-height: 1.4 !important;
     white-space: normal !important;
-    overflow-wrap: anywhere !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+}
+.st-key-login-card [data-testid="stExpander"] summary svg,
+.st-key-login-card [data-testid="stExpander"] summary [data-testid="stExpanderToggleIcon"],
+.st-key-login-card [data-testid="stExpander"] summary::marker,
+.st-key-login-card [data-testid="stExpander"] summary::-webkit-details-marker {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+}
+.st-key-login-card [data-testid="stExpander"] summary {
+    list-style: none !important;
+    grid-template-columns: minmax(0, 1fr) !important;
 }
 .st-key-login-card [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
     display: block !important;
