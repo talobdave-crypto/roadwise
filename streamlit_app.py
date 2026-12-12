@@ -300,14 +300,53 @@ def save_evidence_upload(upload):
 
 
 st.set_page_config(page_title="LTO ROADWISE", page_icon="🚦", layout="wide")
-st.markdown("""<style>
-html,body,[data-testid="stAppViewContainer"],[data-testid="stHeader"]{background:#fff!important;color:#111!important}
-[data-testid="stSidebar"]{background:#fff!important;border-right:1px solid #ddd}
-[data-testid="stMarkdownContainer"],p,label,h1,h2,h3,h4{color:#111!important}
-.stButton>button{background:#fff!important;color:#111!important;border:1px solid #777!important;border-radius:4px}
-input,textarea,[data-baseweb="select"]>div{background:#fff!important;color:#111!important}
-[data-testid="stAlert"]{background:#f5f5f5!important;color:#111!important}
-</style>""", unsafe_allow_html=True)
+
+st.markdown("""
+<style>
+:root {
+    color-scheme: light;
+}
+[data-testid="stApp"],
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background-color: #F3F5F8 !important;
+    color: #142B4F !important;
+}
+[data-testid="stSidebar"] {
+    background-color: #142B4F !important;
+}
+[data-testid="stSidebar"] * {
+    color: white !important;
+}
+h1, h2, h3, h4 {
+    color: #142B4F !important;
+}
+[data-testid="stMetric"],
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: white !important;
+    border: 1px solid #DDE3EB !important;
+}
+button[kind="primary"],
+[data-testid="stFormSubmitButton"] button {
+    background-color: #D4AF37 !important;
+    color: #142B4F !important;
+    border: none !important;
+}
+button[kind="secondary"] {
+    background-color: #234B78 !important;
+    color: white !important;
+}
+input, textarea, [data-baseweb="select"] > div {
+    background-color: white !important;
+    color: #142B4F !important;
+}
+[data-testid="stDecoration"],
+#MainMenu, footer {
+    visibility: hidden;
+}
+</style>
+""", unsafe_allow_html=True)
+
 
 if "core" not in st.session_state:
     st.session_state.core = Core()
